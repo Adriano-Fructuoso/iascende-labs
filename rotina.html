@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d11">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Teste uma fila de orçamentos e veja como o IAscende Labs organiza os retornos quando mais de uma pessoa atende.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Quem vai responder à Isa? · IAscende Labs</title>
+<script defer src="rotina.js"></script>
+<link rel="icon" href="assets/sinal.svg" type="image/svg+xml">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estudio.css">
+<link rel="stylesheet" href="rotina.css">
+<script defer src="estudio.js"></script>
+</head>
+<body id="inicio">
+<a href="#principal" class="skip">Pular para o conteúdo</a>
+<header class="wrap mast">
+ <a href="index.html" class="logo" aria-label="IAscende Labs, início"><img src="assets/sinal.svg" width="40" height="24" alt="">IAscende <i>Labs</i></a>
+ <a class="text" href="index.html#historia">Conheça o Labs <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap" id="principal">
+<div class="opening">
+ <section class="ask">
+  <div class="eyebrow dot">Orçamentos em equipe</div>
+  <h1>Quem vai<br> responder <i>à Isa?</i></h1>
+  <p>Uma pessoa mandou o preço. Outra recebeu um pedido de mudança. No fim do turno, cada uma achou que a outra ia responder.</p>
+  <p class="answer">Montamos com a sua equipe uma fila que mostra quem assume cada pedido, o próximo passo e o prazo.</p>
+  <a class="btn blue" href="#orcamento/rotina">Pedir preço e prazo <span aria-hidden="true">↗</span></a>
+  <div class="qual">Conversa gratuita. O piloto pago inclui a configuração e uma revisão após sete dias.</div>
+ </section>
+ <section class="playbox" aria-labelledby="demoTitle">
+  <div class="boxline"><span>VENDA EM DIA · TESTE</span><button id="reset">Recomeçar ↺</button></div>
+  <h2 id="demoTitle">Retornos de hoje</h2>
+  <div id="total" aria-live="polite"></div>
+  <div id="next" aria-live="polite"></div>
+  <div class="modes"><button id="due" aria-pressed="true">Só retornos</button><button id="all" aria-pressed="false">Todos</button></div>
+  <div id="cards"></div>
+  <div id="team"><p>No piloto, configuramos com vocês quem assume cada retorno e até quando.</p><a href="#orcamento/rotina">Pedir preço e prazo ↗</a></div>
+  <noscript>Ative JavaScript para experimentar a fila ou escreva para iascendelabs@gmail.com com a palavra ROTINA.</noscript>
+  <div class="fine">Exemplo fictício · <span id="clock"></span>. Esta amostra filtra por data e situação. Não salva alterações, não envia mensagens e não atribui responsáveis.</div>
+ </section>
+</div>
+<section class="handoff" aria-labelledby="transfer">
+ <div><div class="eyebrow dot">O piloto pago</div><h2 id="transfer">E na sua <i>equipe?</i></h2>
+ <p>Uma lista mostra quem espera. Para a troca de turno funcionar, a próxima pessoa precisa saber o que fazer.</p></div>
+ <div class="example"><span>EXEMPLO DE PASSAGEM DE TURNO</span><blockquote>“A Isa pediu uma nova data. A Ana confere a agenda e responde até as 16h de hoje.”</blockquote><p>Um pedido · uma responsável · um prazo</p></div>
+</section>
+<div class="steps">
+ <section><b>01</b><h3>O último pedido</h3><p>Conte o que aconteceu sem nomes nem prints. Se uma regra simples resolver, você pode aplicá-la por conta própria.</p></section>
+ <section><b>02</b><h3>Uma rotina configurada</h3><p>Com o piloto aprovado, mapeamos um canal e montamos uma fila com responsável, prazo e próxima ação em uma ferramenta combinada com você.</p></section>
+ <section><b>03</b><h3>O teste de passagem</h3><p>Uma segunda pessoa assume um pedido, remarca outro e encerra uma recusa sem precisar reler a conversa. Vocês ficam com o mapa da rotina e a fila de teste configurada.</p></section>
+</div>
+<section class="last"><h2>Onde o retorno <i>trava?</i></h2>
+ <p>Você recebe o diagnóstico, o mapa da rotina, uma fila de teste configurada e uma revisão após sete dias. Integrações, disparos e mensalidade ficam fora do escopo.</p>
+ <a class="btn blue" href="#orcamento/rotina">Pedir preço e prazo <span aria-hidden="true">↗</span></a>
+ <div class="qual">Prefere o Direct? Mande ROTINA para <a href="https://www.instagram.com/iascende/" target="_blank" rel="noopener noreferrer">@iascende</a>.</div>
+</section>
+</main>
+<footer class="wrap"><a href="index.html">← IAscende Labs</a><a href="index.html#caderno">Como testamos nossas ideias ↗</a></footer>
+<dialog id="janela" aria-labelledby="titulo"><div class="rail"><button type="button" id="voltar">← Voltar</button><button id="fechar" type="button" aria-label="Fechar">×</button></div><div id="conteudo"></div><div id="ensaio"></div></dialog>
+</body></html>

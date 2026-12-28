@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venda em Dia · Retornos de hoje</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#15213e;font:16px/1.45 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:24px 16px}header,footer,.row,.head,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-weight:800;letter-spacing:.05em;font-size:14px}header b{background:#d0ff58;padding:4px 8px;border-radius:8px}small,footer{font-size:13px;color:#536077}section{margin:22px 0;background:#11203c;color:#f4f3ec;padding:clamp(20px,4vw,36px);border-radius:22px}h1{font-size:clamp(26px,5vw,42px);line-height:1.1;letter-spacing:-.04em;margin:0 0 14px}section strong{color:#d0ff58}p{margin:6px 0}section p{color:#dbe3f3}button,select,input{font:inherit;color:inherit;border:1px solid #b9c4cc;background:#fff;padding:9px;border-radius:10px;min-height:44px;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#142746;color:#f4f3ec}nav{justify-content:flex-start;margin-bottom:16px}nav button{font-size:14px;font-weight:650}nav button:last-child{margin-left:auto;background:transparent;color:#15213e;border:0;text-decoration:underline}article{background:white;padding:18px;border-radius:16px;margin:10px 0;border:1px solid #dfe2e4}article h2{margin:0;font-size:19px}.badge{background:#eaeef3;border-radius:8px;font-size:14px;font-weight:650;padding:5px 10px}.go{background:#ddf7a6}.stop{background:#ffe2d4;color:#7c2c19}label{display:grid;gap:5px;font-size:13px;color:#42506b}input,select{color:#142746;font-size:16px;width:100%;min-width:0}.row{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}.note{margin-top:14px;border-left:3px solid #92b834;padding-left:12px;font-size:15px}footer{margin-top:20px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3475d8}summary{cursor:pointer;padding:10px 0;font-weight:600}details{margin-top:16px}details p{font-size:14px} @media(max-width:510px){.row{grid-template-columns:1fr}article{padding:14px}nav{gap:5px}nav button{padding:7px}nav button:last-child{margin-left:0}main{padding-top:16px}}
+</style>
+<main>
+<header><span><b>↗</b> VENDA EM DIA</span><small>DEMONSTRAÇÃO</small></header>
+<section><h1>Quem chamar hoje?</h1><p id="total" aria-live="polite"></p><p>Marque Bia como Respondido e confira quem ficou na fila.</p></section>
+<nav><button id="all" aria-pressed="true">Todos</button><button id="due" aria-pressed="false">Só retornos</button><button id="reset">Recomeçar</button></nav>
+<div id="cards"></div>
+<details><summary>Como a fila funciona?</summary><p>Entram os orçamentos abertos com retorno marcado para hoje ou antes. Um pedido para não receber contato sempre tira a pessoa da fila. Se a data estiver em branco, confirme o combinado antes de agir.</p><p>Exemplos fictícios. Revise cada mensagem. Esta demonstração não envia mensagens nem guarda alterações ao recarregar.</p></details>
+<footer><span>Venda em Dia · Dados fictícios</span><span id="clock"></span></footer>
+</main>
+<script>
+function decidir(status,data,hoje){
+ if(status==='Não contatar')return ['Não contatar','stop'];
+ if(status==='Respondido')return ['Já respondido',''];
+ if(status==='Fechado')return ['Encerrado',''];
+ if(status!=='Aberto'||!data)return ['Conferir dados',''];
+ if(data>hoje)return ['Aguardar',''];
+ return [data===hoje?'Hoje':'Em atraso','go'];
+}
+const el=id=>document.getElementById(id);
+function date(n){let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const hoje=date(0), exemplos=[
+ ['Bia','Aberto',0,'Oi, Bia! Você pediu duas opções de entrega. Posso te passar os prazos atualizados?'],
+ ['Isa','Aberto',-1,'Oi, Isa! Fiquei de retornar sobre o orçamento. Ficou alguma dúvida que eu possa esclarecer?'],
+ ['Caio','Aberto',2,'Oi, Caio! Podemos retomar o orçamento que combinamos de revisar?'],
+ ['Lia','Não contatar',-2,'']
+];
+let filtro=false;
+function refresh(){
+ let n=0;
+ for(let [i,[nome,s,d,msg]] of exemplos.entries()){
+ let [txt,cls]=decidir(el('s'+i).value,el('d'+i).value,hoje);
+ if(i===3){txt='Não contatar';cls='stop'}
+ let ok=cls==='go';n+=Number(ok);el('a'+i).hidden=filtro&&!ok;
+ el('b'+i).textContent=txt;el('b'+i).className='badge '+cls;
+ el('p'+i).textContent=ok?msg:i===3?'Lia pediu para não receber mensagens. Respeite a escolha dela.':'';
+ el('p'+i).hidden=!ok&&i!==3;
+ }
+ el('total').innerHTML='<strong>'+n+' de 4</strong> '+(n===1?'orçamento para revisar.':'orçamentos para revisar.');
+ el('all').setAttribute('aria-pressed',!filtro);el('due').setAttribute('aria-pressed',filtro);
+ el('due').textContent='Só retornos ('+n+')';
+}
+function init(){
+ filtro=false;el('cards').innerHTML=exemplos.map(([nome,s,d],i)=>`<article id="a${i}"><div class="head"><h2>${nome}</h2><span class="badge" id="b${i}"></span></div><div class="row"><label>Data do retorno<input id="d${i}" type="date" value="${date(d)}" ${i===3?'disabled':''}></label><label>Situação<select id="s${i}" ${i===3?'disabled':''}>${['Aberto','Respondido','Fechado','Não contatar'].map(v=>'<option '+(v===s?'selected':'')+'>'+v+'</option>').join('')}</select></label></div><p class="note" id="p${i}"></p></article>`).join('');refresh()
+}
+el('clock').textContent='Hoje, '+hoje.split('-').reverse().join('/');
+el('cards').onchange=refresh;el('all').onclick=()=>{filtro=false;refresh()};el('due').onclick=()=>{filtro=true;refresh()};el('reset').onclick=init;init()
+</script></html>

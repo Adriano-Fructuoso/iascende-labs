@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d11">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Sites e aplicativos sob medida para pequenos negócios. Experimente cinco projetos e veja como o IAscende Labs usa IA para desenvolver e testar soluções.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>IAscende Labs — Sites e aplicativos sob medida</title>
+<link rel="icon" href="assets/sinal.svg" type="image/svg+xml">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estudio.css">
+<script defer src="estudio.js"></script>
+</head>
+<body id="inicio">
+<a href="#principal" class="skip">Pular para o conteúdo</a>
+<header class="wrap mast">
+ <a href="#inicio" class="logo" aria-label="IAscende Labs, início"><img src="assets/sinal.svg" width="40" height="24" alt="">IAscende <i>Labs</i></a>
+ <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#historia">Nossa história</a><a href="#caderno">Caderno</a></nav>
+ <a href="#orcamento" class="btn light hdr">Pedir orçamento <span aria-hidden="true">↗</span></a>
+</header>
+<main id="principal" class="wrap">
+ <section class="hero" aria-labelledby="headline">
+  <div>
+   <div class="eyebrow dot">Estúdio brasileiro de produtos digitais</div>
+   <h1 id="headline">Sites e aplicativos<br><i>sob medida.</i></h1>
+   <p>Criamos páginas para apresentar seu produto e ferramentas para organizar pedidos, agendas e orçamentos.</p>
+   <div class="row"><a class="btn blue" href="#orcamento">Orçar meu projeto <span aria-hidden="true">↗</span></a><a class="text" href="#historia">Como usamos IA <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <a href="#filme" class="feature" aria-label="Assistir aos cinco projetos em 25 segundos">
+   <img src="assets/flight.webp" alt="Andorinha de papel em uma bancada azul, diante de um disco laranja" fetchpriority="high" width="1200" height="800">
+   <span class="film"><b class="play" aria-hidden="true"></b>O Labs em 25 segundos</span>
+  </a>
+ </section>
+ <section id="projetos" class="block" aria-labelledby="projecttitle">
+  <div class="blocktop"><h2 id="projecttitle">Projetos <i>em ação</i></h2>
+  <div class="filters" role="group" aria-label="Filtrar projetos">
+   <button data-filter="todos" aria-pressed="true">Todos</button><button data-filter="produto" aria-pressed="false">À venda</button><button data-filter="demo" aria-pressed="false">Experimentos</button>
+  </div></div>
+  <div class="grid" id="colecao"></div>
+  <noscript>Ative JavaScript para explorar as demonstrações. <a href="media/labs.mp4">Assistir aos projetos</a> · <a href="https://venda-em-dia-kit.agenteempreende26.workers.dev/">Ver o Venda em Dia</a></noscript>
+  <p class="notice">As demonstrações usam dados fictícios. Você pode testar sem cadastro e recomeçar quando quiser.</p>
+ </section>
+ <section class="block desk" id="servicos">
+  <div class="intro"><div class="eyebrow dot">Serviços do estúdio</div><h2>O que podemos<br> <i>criar juntos?</i></h2>
+   <p>Conte o que seu cliente precisa fazer ou qual tarefa toma tempo da sua equipe. A proposta define o que entregamos, o preço e o prazo.</p>
+   <a class="btn light" href="#orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="offer">
+   <article><h3>Retorno de orçamentos</h3><p>Quando duas pessoas dividem o atendimento, quem fica de responder? Teste uma fila de pedidos e veja como adaptar a passagem de turno.</p><div class="links"><a href="rotina.html">Testar com dois pedidos <span>↗</span></a></div></article>
+   <article><h3>Site para um produto</h3><p>Uma página para apresentar o produto, mostrar o uso com suas imagens, responder dúvidas e receber pedidos por um canal. Inclui uma rodada de ajustes.</p><div class="links"><a href="#site">Ver exemplo em vídeo <span>↗</span></a><a href="#orcamento/site">Orçar site <span>↗</span></a></div></article>
+   <article><h3>Aplicativo sob medida</h3><p>Escolhemos uma rotina, como agendar um serviço. Você testa o fluxo com dados de exemplo antes de decidir sobre integrações e desenvolvimento completo.</p><div class="links"><a href="#limpaki">Conhecer o Limpaki <span>↗</span></a><a href="#orcamento/app">Orçar aplicativo <span>↗</span></a></div></article>
+   <article><h3>Acompanhamento mensal</h3><p>Para quem já tem uma página. A cada mês, revisamos uma etapa que atrapalha os pedidos, testamos uma mudança e entregamos um comparativo com os dados disponíveis.</p><div class="links"><a href="#orcamento/mensal">Consultar acompanhamento <span>↗</span></a></div></article>
+  </div>
+ </section>
+ <section class="block desk origin" id="historia" aria-labelledby="titulo-historia">
+  <div class="intro">
+   <div class="eyebrow dot">Nossa história</div>
+   <h2 id="titulo-historia">O que uma pessoa<br><i>consegue criar?</i></h2>
+   <p>Sou o Adriano. Em 2022, quando comecei a usar o ChatGPT, eu cursava TI. Logo esbarrei num problema. Como continuar um projeto se a IA não sabia o que eu já tinha tentado?</p>
+   <p>Comecei a registrar as decisões, levar exemplos para a conversa e testar as respostas. Aos poucos, consegui construir coisas que antes pareciam exigir uma equipe inteira.</p>
+   <p>Criei o Labs para dividir essa liberdade com quem tem uma ideia e pouco tempo, dinheiro ou experiência em tecnologia para realizá-la. Estamos buscando nossos primeiros clientes. A ambição é construir do Brasil para o mundo.</p>
+   <div class="byline"><img src="assets/sinal.svg" alt="" width="38" height="22"><div>Adriano Fructuoso<small>Fundador do IAscende Labs</small></div></div>
+  </div>
+  <div class="workbench">
+   <h3>Como usamos IA no Labs</h3>
+   <p>Um agente procura pedidos reais de empresas em fontes públicas. Eu escolho o problema. Com outro agente, escrevo o código de uma primeira versão. Um terceiro tenta encontrar falhas. Antes de liberar, confiro o resultado e decido o que precisa mudar.</p>
+   <div class="experiments" role="group" aria-label="Escolha um exemplo dos bastidores">
+    <button type="button" data-example="fila" aria-pressed="true">Retornos</button>
+    <button type="button" data-example="hub" aria-pressed="false">Estoque</button>
+    <button type="button" data-example="cotacoes" aria-pressed="false">Cotação</button>
+    <button type="button" data-example="atendimento" aria-pressed="false">Cobrança</button>
+   </div>
+   <div id="amostra" aria-live="polite" aria-atomic="true"></div>
+   <p class="caption">Projetos próprios com dados fictícios. Os exemplos funcionam sem IA ao vivo.</p>
+   <noscript>Ative o JavaScript para alternar entre os testes. <a href="apps/fila.html">Ver a fila de retornos</a></noscript>
+  </div>
+ </section>
+ <section class="block desk" id="caderno">
+  <div class="intro"><div class="eyebrow dot">Caderno do Labs</div><h2>O que estamos<br> <i>aprendendo.</i></h2><p>Aqui registramos o que queremos descobrir, os erros que provocamos nos testes e o que faríamos diferente hoje.</p></div>
+  <div class="notes">
+   <details open><summary><small>Pesquisa de mercado · Bastidores</small>Para onde vai o clique do cliente?</summary>
+    <p>Na busca por negócios que recebem pedidos pelo site, um agente encontrou uma página em que o telefone escrito era diferente do número do botão. Seria um erro? Abrimos o perfil público da empresa. O telefone do botão também aparecia ali.</p>
+    <p>Os dois números podiam estar em uso. Por isso, perguntamos à empresa se usava os dois de propósito. Um agente consegue comparar os números. Só a equipe que atende sabe onde o cliente deve chegar.</p>
+   </details>
+   <details><summary><small>Em teste · Venda em Dia</small>Experimentar ajuda a decidir?</summary>
+   <p>Uma pessoa que recebe encomendas consegue avaliar uma planilha só de olhar a capa? Colocamos quatro pedidos na tela e deixamos o visitante mudar a situação de um deles.</p>
+   <p>Queremos descobrir se essa experiência esclarece o que o kit entrega e o que continua manual. O melhor sinal será alguém conseguir repetir a tarefa na própria rotina depois da compra.</p>
+   <a class="text" href="#testar/fila">Testar a fila <span>↗</span></a></details>
+   <details><summary><small>Inteligência artificial · Atendimento</small>E se o cliente já tiver pago?</summary>
+   <p>Imagine uma cobrança na fila de envio. Enquanto o sistema prepara a mensagem, o pagamento entra. A resposta pode estar perfeitamente escrita e ainda assim causar um problema.</p>
+   <p>No nosso ensaio, o atendimento precisa conferir o pedido outra vez e cancelar a cobrança. Também simulamos total desatualizado após mudar a quantidade, prazo inventado e duas respostas simultâneas. São falhas provocadas para testar o fluxo.</p>
+   <a class="text" href="#testar/atendimento">Ler os quatro testes <span>↗</span></a></details>
+   <details><summary><small>Arquivo · Domingo Livre</small>O que testar antes de escrever 144 páginas?</summary>
+   <p>O Domingo Livre reuniu 144 páginas de material para professores. Ao rever o projeto, fizemos uma pergunta. Quanto de uma aula daria para preparar usando apenas uma das atividades?</p>
+   <p>Hoje, começaríamos com uma atividade completa e uma turma em mente. Observaríamos o que o professor precisou adaptar e se ele voltaria a usar outra atividade na semana seguinte. É esse segundo uso que queremos observar nos próximos projetos.</p>
+   <a class="text" href="#orcamento/app">Pensar em um protótipo <span>↗</span></a></details>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <a class="logo" href="#inicio"><img src="assets/sinal.svg" width="40" height="24" alt="">IAscende <i>Labs</i></a>
+ <small>Projetos próprios · Ilustração de capa feita com IA</small>
+ <a class="text" href="#orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a>
+ <a class="text" href="https://www.instagram.com/iascende/" target="_blank" rel="noopener noreferrer">@iascende <span aria-hidden="true">↗</span></a>
+</footer>
+<dialog id="janela" aria-labelledby="titulo"><div class="rail"><button type="button" id="voltar">← Voltar</button><button id="fechar" type="button" aria-label="Fechar">×</button></div><div id="conteudo"></div><div id="ensaio"></div></dialog>
+</body></html>
